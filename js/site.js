@@ -303,8 +303,9 @@
   const steps = $$("[data-step]");
   const stepsList = $("[data-steps]");
   const stage = $("[data-scales]");
-  // На телефоне весы закреплены сверху, поэтому активный этап считаем ниже, в свободной части экрана
-  const band = window.matchMedia("(max-width: 1023px)").matches ? 70 : 50;
+  // Активный этап — тот, что в середине экрана. На телефоне весы стоят над списком и не закреплены
+  const mobile = window.matchMedia("(max-width: 1023px)").matches;
+  const band = 50;
   if (steps.length) {
     const setActive = (i) => steps.forEach((s, j) => s.classList.toggle("is-active", j === i));
     setActive(0);
@@ -332,11 +333,12 @@
       );
     });
     if (!stepsList || !stage) return;
+    // на компьютере весы выравниваются по ходу этапов, на телефоне — пока сама иллюстрация проходит по экрану
     window.ScrollTrigger.create({
-      trigger: steps[0],
-      start: `center ${band + 10}%`,
-      endTrigger: steps[steps.length - 1],
-      end: `center ${band}%`,
+      trigger: mobile ? stage : steps[0],
+      start: mobile ? "top 85%" : `center ${band + 10}%`,
+      endTrigger: mobile ? stage : steps[steps.length - 1],
+      end: mobile ? "bottom 25%" : `center ${band}%`,
       onUpdate: (self) => emit(self.progress),
       onRefresh: (self) => emit(self.progress),
     });

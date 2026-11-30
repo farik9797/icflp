@@ -34,7 +34,7 @@
   <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;1,400&family=Golos+Text:wght@400;500;600&display=swap" onload="this.onload=null;this.rel='stylesheet'">
   <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;1,400&family=Golos+Text:wght@400;500;600&display=swap"></noscript>
   <link rel="preload" as="image" href="../media/hero-start.webp" fetchpriority="high">
-  <link rel="stylesheet" href="../css/site.css?v=1e6e7a51">
+  <link rel="stylesheet" href="../css/site.css?v=5ccc9db3">
   <script type="importmap">
   {
     "imports": {
@@ -473,30 +473,30 @@
           <a class="link-arrow mt-6" href="process.html">Terms and ways to reach us<svg class="h-4 w-4" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"> <path d="M5 12h14" /> <path d="m12 5 7 7-7 7" /> </svg></a>
         </div>
         <div class="mt-10 grid lg:mt-4 lg:grid-cols-12 lg:gap-8">
-          <div class="process-visual sticky top-16 z-10 order-first self-start bg-ink lg:order-none lg:col-span-7 lg:col-start-6 lg:row-start-1 lg:top-[12vh] lg:bg-transparent">
-            <div class="scales-stage relative h-[40svh] min-h-[260px] lg:h-[76vh] lg:max-h-[760px]" data-scales data-progress="0">
+          <!-- на телефоне весы — компактная иллюстрация над этапами, без подложки и не закреплены: текст ничем не перекрывается -->
+          <div class="process-visual relative order-first self-start lg:sticky lg:order-none lg:col-span-7 lg:col-start-6 lg:row-start-1 lg:top-[12vh]">
+            <div class="scales-stage relative mx-auto h-[min(64vw,280px)] max-w-[420px] lg:h-[76vh] lg:max-h-[760px] lg:max-w-none" data-scales data-progress="0">
               <img class="scales-fallback absolute inset-0 h-full w-full rounded-[12px] object-cover" src="../media/practice-scales.webp" alt="Scales of justice in front of a courthouse" loading="lazy" decoding="async">
             </div>
-            <div class="pointer-events-none absolute inset-x-0 -bottom-10 h-10 bg-gradient-to-b from-ink to-transparent lg:hidden" aria-hidden="true"></div>
           </div>
-          <ol class="grid pb-[6svh] lg:col-span-5 lg:col-start-1 lg:row-start-1 lg:pb-[22vh]" data-steps>
-            <li class="step flex min-h-[34svh] flex-col justify-center lg:min-h-[48vh]" data-step>
+          <ol class="mt-6 grid lg:mt-0 lg:col-span-5 lg:col-start-1 lg:row-start-1 lg:pb-[22vh]" data-steps>
+            <li class="step flex flex-col justify-center py-6 lg:min-h-[48vh] lg:py-0" data-step>
               <h3 class="step-title display text-[28px] leading-[1.15] sm:text-[34px]">Consultation</h3>
               <p class="step-text mt-3 max-w-[30rem]">Tell us about your situation by phone, on WhatsApp or Telegram, or at our office in Tashkent. A lawyer will ask clarifying questions and tell you where to start.</p>
             </li>
-            <li class="step flex min-h-[34svh] flex-col justify-center lg:min-h-[48vh]" data-step>
+            <li class="step flex flex-col justify-center py-6 lg:min-h-[48vh] lg:py-0" data-step>
               <h3 class="step-title display text-[28px] leading-[1.15] sm:text-[34px]">Analysis</h3>
               <p class="step-text mt-3 max-w-[30rem]">We study the documents, run a legal audit and give you an honest view of your chances before any contract is signed.</p>
             </li>
-            <li class="step flex min-h-[34svh] flex-col justify-center lg:min-h-[48vh]" data-step>
+            <li class="step flex flex-col justify-center py-6 lg:min-h-[48vh] lg:py-0" data-step>
               <h3 class="step-title display text-[28px] leading-[1.15] sm:text-[34px]">Strategy</h3>
               <p class="step-text mt-3 max-w-[30rem]">We choose the route: negotiations, pre-trial procedure or court. We explain every step and tell you which documents we will need from you.</p>
             </li>
-            <li class="step flex min-h-[34svh] flex-col justify-center lg:min-h-[48vh]" data-step>
+            <li class="step flex flex-col justify-center py-6 lg:min-h-[48vh] lg:py-0" data-step>
               <h3 class="step-title display text-[28px] leading-[1.15] sm:text-[34px]">Contract</h3>
               <p class="step-text mt-3 max-w-[30rem]">We fix the fee before work begins. The only extras are state fees and the lawyer’s travel outside Tashkent, if it is needed.</p>
             </li>
-            <li class="step flex min-h-[34svh] flex-col justify-center lg:min-h-[48vh]" data-step>
+            <li class="step flex flex-col justify-center py-6 lg:min-h-[48vh] lg:py-0" data-step>
               <h3 class="step-title display text-[28px] leading-[1.15] sm:text-[34px]">Ongoing support</h3>
               <p class="step-text mt-3 max-w-[30rem]">We assign a specialist in the relevant field to your case. They represent you in courts and government bodies, report on every step and see the case through to the result.</p>
             </li>
@@ -750,7 +750,7 @@
   <script>window.ICFLP_FORM_ENDPOINT = "";</script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" defer></script>
-  <script src="../js/site.js?v=1e6e7a51" defer></script>
-  <script type="module" src="../js/scales3d.js?v=1e6e7a51"></script>
+  <script src="../js/site.js?v=5ccc9db3" defer></script>
+  <script type="module" src="../js/scales3d.js?v=5ccc9db3"></script>
 </body>
 </html>
