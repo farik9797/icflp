@@ -39,6 +39,7 @@
       toDark: "Включить тёмную тему",
       errName: "Укажите, как к вам обращаться",
       errPhone: "Укажите номер полностью: для Узбекистана 9 цифр после +998",
+      errConsent: "Отметьте согласие на обработку данных: без него мы не можем принять заявку",
       sending: "Отправляем…",
       sent: (n) => `Спасибо, ${n}. Заявка отправлена, юрист свяжется с вами в ближайшее время.`,
       netErr: "Не удалось отправить заявку: нет связи с сервером. Введённый текст сохранён, попробуйте ещё раз или позвоните +998 (87) 300-10-20.",
@@ -49,6 +50,7 @@
       toDark: "Qorong‘i mavzuni yoqish",
       errName: "Ismingizni kiriting",
       errPhone: "Raqamni to‘liq kiriting: O‘zbekiston uchun +998 dan keyin 9 ta raqam",
+      errConsent: "Ma’lumotlarga ishlov berishga rozilikni belgilang: usiz arizani qabul qila olmaymiz",
       sending: "Yuborilmoqda…",
       sent: (n) => `Rahmat, ${n}. Ariza yuborildi, yurist tez orada siz bilan bog‘lanadi.`,
       netErr: "Arizani yuborib bo‘lmadi: server bilan aloqa yo‘q. Kiritilgan matn saqlandi, qayta urinib ko‘ring yoki +998 (87) 300-10-20 raqamiga qo‘ng‘iroq qiling.",
@@ -59,6 +61,7 @@
       toDark: "Switch to dark theme",
       errName: "Please tell us your name",
       errPhone: "Please enter the full number: 9 digits after +998 for Uzbekistan",
+      errConsent: "Please tick the consent to data processing: we cannot accept the request without it",
       sending: "Sending…",
       sent: (n) => `Thank you, ${n}. Your request has been sent, a lawyer will contact you shortly.`,
       netErr: "We could not send your request: no connection to the server. Your text is saved, please try again or call +998 (87) 300-10-20.",
@@ -93,6 +96,12 @@
     new IntersectionObserver(([e]) => header.classList.toggle("is-solid", !e.isIntersecting)).observe(sentinel);
   } else if (header) {
     header.classList.add("is-solid");
+  }
+  // Полоса со слоганом над шапкой сворачивается, как только страницу прокрутили
+  if (header) {
+    const onScroll = () => header.classList.toggle("is-scrolled", window.scrollY > 24);
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
   }
 
   // Выпадающие списки: «Практики», «Компания», язык, «Как добраться». Клик, стрелки, Esc, клик мимо.
@@ -357,7 +366,7 @@
     const submit = $("[data-submit]", form);
     const submitLabel = $("[data-submit-label]", form);
     const labelText = submitLabel.textContent;
-    const { name, phone, message, company } = form.elements;
+    const { name, phone, message, company, consent } = form.elements;
     const setErr = (el, msg) => {
       el.setAttribute("aria-invalid", msg ? "true" : "false");
       const box = document.getElementById(`${el.id}-err`);
@@ -385,12 +394,17 @@
         if (el.getAttribute("aria-invalid") === "true") setErr(el, "");
       })
     );
+    consent?.addEventListener("change", () => {
+      if (consent.checked) setErr(consent, "");
+    });
     form.addEventListener("submit", async (e) => {
       e.preventDefault();
       if (form.dataset.busy) return; // защита от повторной отправки
       const okName = setErr(name, name.value.trim().length < 2 ? T.errName : "");
       const okPhone = setErr(phone, phoneOk(phone.value) ? "" : T.errPhone);
-      if (!okName || !okPhone) {
+      // согласие даётся отдельно и явно (Политика обработки персональных данных, п. 4.2)
+      const okConsent = !consent || setErr(consent, consent.checked ? "" : T.errConsent);
+      if (!okName || !okPhone || !okConsent) {
         form.querySelector('[aria-invalid="true"]').focus();
         return;
       }
@@ -416,6 +430,8 @@
             source: form.dataset.formSource || "",
             page: location.pathname,
             lang,
+            consent: true,
+            consent_policy: "personal-data 1.0",
           }),
           signal: ctrl.signal,
         });

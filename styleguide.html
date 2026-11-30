@@ -27,9 +27,9 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <!-- шрифты не блокируют отрисовку: текст сразу виден системным шрифтом, затем меняется (display=swap) -->
-  <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=EB+Garamond:wght@400;500&family=Golos+Text:wght@400;500;600&display=swap" onload="this.onload=null;this.rel='stylesheet'">
-  <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=EB+Garamond:wght@400;500&family=Golos+Text:wght@400;500;600&display=swap"></noscript>
-  <link rel="stylesheet" href="css/site.css?v=34b0b92b">
+  <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;1,400&family=Golos+Text:wght@400;500;600&display=swap" onload="this.onload=null;this.rel='stylesheet'">
+  <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;1,400&family=Golos+Text:wght@400;500;600&display=swap"></noscript>
+  <link rel="stylesheet" href="css/site.css?v=1abea797">
 </head>
 <body class="min-h-screen">
   <div class="preloader on-dark" data-preloader aria-hidden="true">
@@ -38,6 +38,13 @@
   <a href="#main" class="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[60] focus:rounded-[6px] focus:bg-brass focus:px-4 focus:py-3 focus:text-ink">Перейти к содержанию</a>
   <!-- Шапка. Пункты меню: Практики (подменю), Компания (подменю), MaktabLaw, Публикации, Контакты -->
   <header class="site-header fixed inset-x-0 top-0 z-40" data-header>
+    <!-- Полоса над шапкой: режим работы и слоган компании. Сворачивается при прокрутке -->
+    <div class="topbar">
+      <div class="container-x flex h-full items-center justify-center sm:justify-between">
+        <p class="hidden items-center gap-2 sm:flex"><svg class="h-[15px] w-[15px] text-fg-3" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"> <circle cx="12" cy="12" r="10" /> <polyline points="12 6 12 12 16 14" /> </svg>Пн–Сб, 10:00–18:00</p>
+        <p class="topbar-slogan">С нами вы как за каменной стеной</p>
+      </div>
+    </div>
     <div class="container-x flex h-16 items-center lg:h-[72px]">
       <a href="./" class="brand flex shrink-0 items-center gap-3" aria-label="ICFLP, International Center for Legal Protection, на главную">
         <img src="media/emblem.webp" alt="" width="240" height="240" class="h-10 w-10 lg:h-12 lg:w-12" fetchpriority="high">
@@ -179,10 +186,10 @@
           </div>
           <h3 class="mt-10 text-[13px] font-medium text-fg-3">Поля формы</h3>
           <div class="mt-4 grid gap-5 sm:grid-cols-2">
-            <div><label class="field-label" for="sg-components-37-a">Обычное</label><input class="field" id="sg-components-37-a" placeholder="Имя"></div>
-            <div><label class="field-label" for="sg-components-37-b">С ошибкой</label><input class="field" id="sg-components-37-b" value="+998 90" aria-invalid="true" aria-describedby="sg-components-37-b-err"><p class="field-error" id="sg-components-37-b-err">Укажите номер полностью: для Узбекистана 9 цифр после +998</p></div>
-            <div><label class="field-label" for="sg-components-37-c">Заполнено верно</label><input class="field tabular-nums" id="sg-components-37-c" value="+998 90 123-45-67" data-valid="true"></div>
-            <div><label class="field-label" for="sg-components-37-d">С подсказкой</label><input class="field" id="sg-components-37-d" aria-describedby="sg-components-37-d-h"><p class="field-hint" id="sg-components-37-d-h">Номер Узбекистана или другой страны с кодом</p></div>
+            <div><label class="field-label" for="sg-components-47-a">Обычное</label><input class="field" id="sg-components-47-a" placeholder="Имя"></div>
+            <div><label class="field-label" for="sg-components-47-b">С ошибкой</label><input class="field" id="sg-components-47-b" value="+998 90" aria-invalid="true" aria-describedby="sg-components-47-b-err"><p class="field-error" id="sg-components-47-b-err">Укажите номер полностью: для Узбекистана 9 цифр после +998</p></div>
+            <div><label class="field-label" for="sg-components-47-c">Заполнено верно</label><input class="field tabular-nums" id="sg-components-47-c" value="+998 90 123-45-67" data-valid="true"></div>
+            <div><label class="field-label" for="sg-components-47-d">С подсказкой</label><input class="field" id="sg-components-47-d" aria-describedby="sg-components-47-d-h"><p class="field-hint" id="sg-components-47-d-h">Номер Узбекистана или другой страны с кодом</p></div>
           </div>
           <div class="mt-5 grid gap-3">
             <div class="form-status" data-state="ok">Спасибо, Алишер. Заявка отправлена, юрист свяжется с вами в ближайшее время.</div>
@@ -226,10 +233,10 @@
           </div>
           <h3 class="mt-10 text-[13px] font-medium text-fg-3">Поля формы</h3>
           <div class="mt-4 grid gap-5 sm:grid-cols-2">
-            <div><label class="field-label" for="sg-components-38-a">Обычное</label><input class="field" id="sg-components-38-a" placeholder="Имя"></div>
-            <div><label class="field-label" for="sg-components-38-b">С ошибкой</label><input class="field" id="sg-components-38-b" value="+998 90" aria-invalid="true" aria-describedby="sg-components-38-b-err"><p class="field-error" id="sg-components-38-b-err">Укажите номер полностью: для Узбекистана 9 цифр после +998</p></div>
-            <div><label class="field-label" for="sg-components-38-c">Заполнено верно</label><input class="field tabular-nums" id="sg-components-38-c" value="+998 90 123-45-67" data-valid="true"></div>
-            <div><label class="field-label" for="sg-components-38-d">С подсказкой</label><input class="field" id="sg-components-38-d" aria-describedby="sg-components-38-d-h"><p class="field-hint" id="sg-components-38-d-h">Номер Узбекистана или другой страны с кодом</p></div>
+            <div><label class="field-label" for="sg-components-48-a">Обычное</label><input class="field" id="sg-components-48-a" placeholder="Имя"></div>
+            <div><label class="field-label" for="sg-components-48-b">С ошибкой</label><input class="field" id="sg-components-48-b" value="+998 90" aria-invalid="true" aria-describedby="sg-components-48-b-err"><p class="field-error" id="sg-components-48-b-err">Укажите номер полностью: для Узбекистана 9 цифр после +998</p></div>
+            <div><label class="field-label" for="sg-components-48-c">Заполнено верно</label><input class="field tabular-nums" id="sg-components-48-c" value="+998 90 123-45-67" data-valid="true"></div>
+            <div><label class="field-label" for="sg-components-48-d">С подсказкой</label><input class="field" id="sg-components-48-d" aria-describedby="sg-components-48-d-h"><p class="field-hint" id="sg-components-48-d-h">Номер Узбекистана или другой страны с кодом</p></div>
           </div>
           <div class="mt-5 grid gap-3">
             <div class="form-status" data-state="ok">Спасибо, Алишер. Заявка отправлена, юрист свяжется с вами в ближайшее время.</div>
@@ -286,6 +293,7 @@
           <h2 class="foot-h">Документы</h2>
           <ul class="foot-list">
             <li><a href="privacy.html">Политика конфиденциальности</a></li>
+            <li><a href="personal-data.html">Политика обработки персональных данных</a></li>
           </ul>
         </nav>
       </div>
@@ -322,7 +330,7 @@
     <div class="border-t border-line">
       <div class="container-x flex flex-col gap-2 py-6 text-[13px] text-fg-3 sm:flex-row sm:justify-between">
         <p>© 2025-2026 ООО «INTERNATIONAL CENTER FOR LEGAL PROTECTION»</p>
-        <p><a class="transition-colors duration-150 hover:text-fg" href="privacy.html">Политика конфиденциальности</a></p>
+        <p class="flex flex-wrap gap-x-5 gap-y-1"><a class="transition-colors duration-150 hover:text-fg" href="privacy.html">Политика конфиденциальности</a><a class="transition-colors duration-150 hover:text-fg" href="personal-data.html">Политика обработки персональных данных</a></p>
       </div>
     </div>
   </footer>
@@ -349,6 +357,13 @@
             <label class="field-label" for="c-msg">Кратко о ситуации <span class="font-normal text-fg-3">(необязательно)</span></label>
             <textarea class="field min-h-[96px] resize-y" id="c-msg" name="message" rows="3" maxlength="2000"></textarea>
           </div>
+          <div>
+            <label class="consent" for="c-consent">
+              <input class="consent-box" id="c-consent" name="consent" type="checkbox" value="1" required aria-describedby="c-consent-err">
+              <span>Я ознакомлен(а) с <a class="link-underline" href="personal-data.html" target="_blank" rel="noopener">Политикой обработки персональных данных</a> и согласен(на) на обработку моих данных для рассмотрения обращения и обратной связи.</span>
+            </label>
+            <p class="field-error" id="c-consent-err"></p>
+          </div>
           <!-- защита от спама: поле не видно людям, боты его заполняют -->
           <div class="hp" aria-hidden="true">
             <label for="c-company">Компания</label>
@@ -358,13 +373,13 @@
         <button class="btn btn-primary mt-7 w-full" type="submit" data-submit>
           <span data-submit-label>Отправить заявку</span><svg class="" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"> <path d="M5 12h14" /> <path d="m12 5 7 7-7 7" /> </svg>
         </button>
-        <p class="mt-4 text-[13px] leading-[1.5] text-fg-3">Нажимая кнопку, вы соглашаетесь с <a class="link-underline" href="privacy.html">политикой конфиденциальности</a>.</p>
+        <p class="mt-4 text-[13px] leading-[1.5] text-fg-3">Как мы защищаем сведения из заявки, описано в <a class="link-underline" href="privacy.html" target="_blank" rel="noopener">Политике конфиденциальности</a>.</p>
         <div class="form-status mt-5" role="status" aria-live="polite" data-form-status hidden></div>
       </form>
       <p class="mt-6 border-t border-line pt-5 text-[14px] text-fg-2">Или позвоните: <a class="tabular-nums text-fg underline decoration-brass/50 underline-offset-4 transition-colors duration-150 hover:text-brass-hi" href="tel:+998873001020">+998 (87) 300-10-20</a></p>
     </div>
   </dialog>
   <script>window.ICFLP_FORM_ENDPOINT = "";</script>
-  <script src="js/site.js?v=34b0b92b" defer></script>
+  <script src="js/site.js?v=1abea797" defer></script>
 </body>
 </html>

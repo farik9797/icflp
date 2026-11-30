@@ -31,10 +31,10 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <!-- шрифты не блокируют отрисовку: текст сразу виден системным шрифтом, затем меняется (display=swap) -->
-  <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=EB+Garamond:wght@400;500&family=Golos+Text:wght@400;500;600&display=swap" onload="this.onload=null;this.rel='stylesheet'">
-  <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=EB+Garamond:wght@400;500&family=Golos+Text:wght@400;500;600&display=swap"></noscript>
+  <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;1,400&family=Golos+Text:wght@400;500;600&display=swap" onload="this.onload=null;this.rel='stylesheet'">
+  <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;1,400&family=Golos+Text:wght@400;500;600&display=swap"></noscript>
   <link rel="preload" as="image" href="../media/hero-start.webp" fetchpriority="high">
-  <link rel="stylesheet" href="../css/site.css?v=34b0b92b">
+  <link rel="stylesheet" href="../css/site.css?v=1abea797">
   <script type="importmap">
   {
     "imports": {
@@ -114,6 +114,13 @@
   <a href="#main" class="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[60] focus:rounded-[6px] focus:bg-brass focus:px-4 focus:py-3 focus:text-ink">Skip to content</a>
   <!-- Шапка. Пункты меню: Practice areas (подменю), Company (подменю), MaktabLaw, Publications, Contacts -->
   <header class="site-header fixed inset-x-0 top-0 z-40" data-header>
+    <!-- Полоса над шапкой: режим работы и слоган компании. Сворачивается при прокрутке -->
+    <div class="topbar">
+      <div class="container-x flex h-full items-center justify-center sm:justify-between">
+        <p class="hidden items-center gap-2 sm:flex"><svg class="h-[15px] w-[15px] text-fg-3" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"> <circle cx="12" cy="12" r="10" /> <polyline points="12 6 12 12 16 14" /> </svg>Mon–Sat, 10:00–18:00</p>
+        <p class="topbar-slogan">With us, you’re in safe hands</p>
+      </div>
+    </div>
     <div class="container-x flex h-16 items-center lg:h-[72px]">
       <a href="./" class="brand flex shrink-0 items-center gap-3" aria-label="ICFLP, International Center for Legal Protection, home">
         <img src="../media/emblem.webp" alt="" width="240" height="240" class="h-10 w-10 lg:h-12 lg:w-12" fetchpriority="high">
@@ -219,7 +226,7 @@
         <div class="hero-enter max-w-[660px]">
           <p class="flex items-center gap-3 text-[11px] font-medium uppercase leading-5 tracking-[0.05em] text-brass-hi sm:text-[13px] sm:tracking-[0.16em]"><span class="hidden h-px w-6 shrink-0 bg-brass sm:block" aria-hidden="true"></span>International Center for Legal Protection</p>
           <h1 id="hero-title" class="display mt-5 text-[42px] leading-[1.06] [text-wrap:wrap] sm:text-[56px] lg:text-[72px] lg:leading-[1.02]">Legal protection<br class="hidden sm:inline"> you can <span class="text-brass-hi">rely&nbsp;on</span></h1>
-          <p class="mt-6 max-w-[34rem] text-[18px] leading-[1.5] text-fg sm:text-[20px]">A law firm in Tashkent. We handle civil, criminal, corporate and international cases and recover debts. We work across Uzbekistan.</p>
+          <p class="mt-6 max-w-[38rem] text-[16px] leading-[1.55] text-fg sm:text-[18px]">A law firm in Tashkent. We provide professional legal assistance, advice and comprehensive legal support from the first enquiry to the conclusion of the case, including representing clients before state and other bodies as prescribed by law.</p>
           <div class="mt-9 flex flex-col gap-3 sm:flex-row sm:gap-4">
             <a class="btn btn-primary" href="contacts.html#contact" data-consult data-magnetic aria-haspopup="dialog">Get a consultation<svg class="" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"> <path d="M5 12h14" /> <path d="m12 5 7 7-7 7" /> </svg></a>
             <a class="btn btn-outline" href="#about">About us</a>
@@ -242,7 +249,7 @@
       <div class="container-x">
         <div class="max-w-[44rem]" data-reveal>
           <h2 id="practices-title" data-split class="display text-[34px] leading-[1.1] sm:text-[44px] lg:text-[52px]">Cases we handle</h2>
-          <p class="mt-4 max-w-[38rem] text-[17px] text-fg-2">We represent clients in courts, law enforcement and government bodies at every level.</p>
+          <p class="mt-4 max-w-[38rem] text-[17px] text-fg-2">We provide a full range of legal services to protect and restore the lawful rights and interests of citizens of the Republic of Uzbekistan, foreign nationals, and enterprises, institutions and organisations of all forms of ownership, including state and private organisations.</p>
           <a class="link-arrow mt-6" href="practices.html">All practice areas<svg class="h-4 w-4" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"> <path d="M5 12h14" /> <path d="m12 5 7 7-7 7" /> </svg></a>
         </div>
         <div class="mt-12 grid gap-4 md:grid-cols-2 lg:grid-cols-3 lg:grid-rows-2">
@@ -251,25 +258,25 @@
             <div class="tile-shade absolute inset-0 -z-10"></div>
             <p class="text-[14px] text-brass-hi">Our core practice</p>
             <h3 class="display mt-3 text-[30px] leading-[1.1] sm:text-[36px]"><a class="tile-link" href="debt-recovery.html">Debt recovery</a></h3>
-            <p class="mt-4 max-w-[30rem] text-fg-2">We recover debts between individuals and companies, from loans backed by a simple IOU to commercial disputes between large enterprises. We trace hidden assets and see court decisions through to enforcement.</p>
+            <p class="mt-4 max-w-[30rem] text-fg-2">We take comprehensive legal action to recover debts, including the principal amount and the fines, forfeits, penalties and damages provided for by law and the contract.</p>
             <span class="tile-more mt-6">Learn more<svg class="h-4 w-4" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"> <path d="M5 12h14" /> <path d="m12 5 7 7-7 7" /> </svg></span>
           </article>
           <article class="tile spot flex flex-col p-6 sm:p-7" data-reveal style="--i:1">
             <svg class="h-6 w-6 text-fg-3" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"> <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" /> <circle cx="9" cy="7" r="4" /> <path d="M22 21v-2a4 4 0 0 0-3-3.87" /> <path d="M16 3.13a4 4 0 0 1 0 7.75" /> </svg>
             <h3 class="display mt-10 text-[26px] leading-[1.15]"><a class="tile-link" href="citizens-rights.html">Individual rights</a></h3>
-            <p class="mt-3 text-[15px] text-fg-2">Civil, family, housing and inheritance disputes. We protect property and personal rights and represent clients in courts of general jurisdiction.</p>
+            <p class="mt-3 text-[15px] text-fg-2">We help citizens resolve matters of family, housing, employment, inheritance, civil and other areas of law.</p>
             <span class="tile-more mt-auto pt-6">Learn more<svg class="h-4 w-4" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"> <path d="M5 12h14" /> <path d="m12 5 7 7-7 7" /> </svg></span>
           </article>
           <article class="tile spot flex flex-col p-6 sm:p-7" data-reveal style="--i:2">
             <svg class="h-6 w-6 text-fg-3" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"> <path d="m14.5 12.5-8 8a2.119 2.119 0 1 1-3-3l8-8" /> <path d="m16 16 6-6" /> <path d="m8 8 6-6" /> <path d="m9 7 8 8" /> <path d="m21 11-8-8" /> </svg>
             <h3 class="display mt-10 text-[26px] leading-[1.15]"><a class="tile-link" href="criminal-defense.html">Criminal defense</a></h3>
-            <p class="mt-3 text-[15px] text-fg-2">We defend clients at every stage of criminal proceedings, with a focus on fraud, financial misconduct and abuse of office.</p>
+            <p class="mt-3 text-[15px] text-fg-2">Partner attorneys working with us defend clients at every stage of criminal proceedings, including fraud, financial misconduct and abuse of office cases.</p>
             <span class="tile-more mt-auto pt-6">Learn more<svg class="h-4 w-4" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"> <path d="M5 12h14" /> <path d="m12 5 7 7-7 7" /> </svg></span>
           </article>
           <article class="tile spot flex flex-col p-6 sm:p-7" data-reveal style="--i:3">
             <svg class="h-6 w-6 text-fg-3" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"> <path d="M12 12h.01" /> <path d="M16 6V4a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2" /> <path d="M22 13a18.15 18.15 0 0 1-20 0" /> <rect width="20" height="14" x="2" y="6" rx="2" /> </svg>
             <h3 class="display mt-10 text-[26px] leading-[1.15]"><a class="tile-link" href="business-law.html">Business and corporate law</a></h3>
-            <p class="mt-3 text-[15px] text-fg-2">We support transactions, resolve commercial disputes and protect clients from dishonest partners. We work with sole traders and startups as well as industrial and oil and gas companies.</p>
+            <p class="mt-3 text-[15px] text-fg-2">We provide comprehensive legal assistance to enterprises and organisations in corporate law and in setting up and running their legal function. We draft, analyse and legally review agreements, contracts and other legal documents, minimising the risk of litigation and of property and financial losses.</p>
             <span class="tile-more mt-auto pt-6">Learn more<svg class="h-4 w-4" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"> <path d="M5 12h14" /> <path d="m12 5 7 7-7 7" /> </svg></span>
           </article>
           <article class="tile spot flex flex-col p-6 sm:p-7" data-reveal style="--i:4">
@@ -304,15 +311,15 @@
         </div>
       </div>
     </section>
-        <!-- MaktabLaw: флагманский проект ICFLP. Свой подстиль: глубокий тёмный фон, сетка, холодный акцент. Тексты клиента (ТЗ, п. 6.3) -->
+        <!-- MaktabLaw: флагманский проект ICFLP. Свой подстиль: глубокий тёмный фон, сетка, холодный акцент. Тексты клиента (дополнения 30.11.2026, п. 6.1) -->
     <section id="maktablaw" class="ml relative isolate overflow-hidden py-20 lg:py-28" aria-labelledby="ml-title">
       <div class="ml-grid" aria-hidden="true"></div>
       <div class="container-x grid items-center gap-14 lg:grid-cols-12 lg:gap-8">
         <div class="min-w-0 lg:col-span-5" data-reveal>
           <p class="ml-eyebrow">An ICFLP project · LegalTech / EdTech</p>
           <h2 id="ml-title" class="display mt-5 text-[44px] leading-[1.02] sm:text-[56px] lg:text-[64px]">MaktabLaw</h2>
-          <p class="display mt-3 text-[24px] leading-[1.25] text-fg-2 sm:text-[28px]">A new era of legal protection in education</p>
-          <p class="mt-6 text-[16px] text-fg-2">Artificial intelligence, professional legal expertise and real protection in a single ecosystem. ICFLP is building MaktabLaw, a large-scale LegalTech/EdTech project designed to set a new standard of legal security for Uzbekistan’s education sector. From the first question to the AI assistant to professional help from lawyers: the law should be accessible, clear and effective for every participant in the educational process.</p>
+          <p class="display mt-3 text-[24px] leading-[1.25] text-fg-2 sm:text-[28px]">A new standard of legal culture and safety in Uzbekistan’s education</p>
+          <p class="mt-6 text-[16px] text-fg-2">An AI-powered programme that acts as a legal adviser and assistant in education for all pupils and their parents, students, teachers and educational institutions at every level.</p>
           <ul class="mt-8 grid gap-3 sm:grid-cols-2">
             <li class="ml-contour"><span class="ml-contour-k"><svg class="h-5 w-5" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"> <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z" /> <path d="M13 8H7" /> <path d="M17 12H7" /> </svg>AI Legal Assistant</span><span class="ml-contour-t">Legal information and documents 24/7</span></li>
             <li class="ml-contour"><span class="ml-contour-k"><svg class="h-5 w-5" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"> <path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z" /> <path d="m9 12 2 2 4-4" /> </svg>Human Legal Protection</span><span class="ml-contour-t">ICFLP lawyers when real protection is needed</span></li>
@@ -376,11 +383,12 @@
       <div class="sec-media" aria-hidden="true"><img src="../media/tashkent-about.webp" alt="" width="1376" height="768" loading="lazy" decoding="async" class="object-[72%_50%]" data-parallax></div>
       <div class="sec-scrim sec-scrim--about" aria-hidden="true"></div>
       <div class="container-x">
-        <h2 id="about-title" data-split class="display max-w-[22ch] text-[34px] leading-[1.08] sm:text-[48px] lg:text-[60px]">We fight for every client to the very&nbsp;end</h2>
+        <h2 id="about-title" data-split class="display max-w-[26ch] text-[32px] leading-[1.1] sm:text-[44px] lg:text-[52px]">We fight for every client’s interests at every stage of resolving their legal problem</h2>
         <div class="mt-12 grid gap-10 lg:mt-16 lg:grid-cols-12 lg:gap-8">
           <div class="lg:col-span-6" data-reveal>
             <p class="text-[17px] text-fg-2">ICFLP opened in Tashkent in 2025. A father and son founded the firm to combine deep experience with modern legal technology and make it a benchmark of reliability in Uzbekistan.</p>
-            <p class="mt-5 text-[17px] text-fg-2">We don’t stop at advice. We take the problem off your hands and protect your rights at every stage of the case.</p>
+            <p class="mt-5 text-[17px] text-fg-2">We protect our clients’ lawful rights and interests against unlawful demands, claims and encroachments by individuals, organisations and other parties to legal relations.</p>
+            <p class="mt-5 text-[17px] text-fg-2">We take on the legal routine and bureaucratic procedures, so that clients can focus on their lives and business.</p>
             <a class="link-arrow mt-8" href="about.html">More about us<svg class="h-4 w-4" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"> <path d="M5 12h14" /> <path d="m12 5 7 7-7 7" /> </svg></a>
           </div>
           <dl class="grid content-start gap-6 sm:grid-cols-2 lg:col-span-5 lg:col-start-8" data-reveal style="--i:1">
@@ -424,7 +432,7 @@
       <div class="container-x grid gap-12 lg:grid-cols-12 lg:gap-8">
         <div class="lg:col-span-5">
           <div class="lg:sticky lg:top-28" data-reveal>
-            <h2 id="why-title" data-split class="display text-[34px] leading-[1.1] sm:text-[44px] lg:text-[52px]">We move fast: time is on the debtor’s side</h2>
+            <h2 id="why-title" data-split class="display text-[34px] leading-[1.1] sm:text-[44px] lg:text-[52px]">With us, time is on your side!</h2>
             <p class="mt-5 max-w-[30rem] text-[17px] text-fg-2">Every lost day gives debtors and fraudsters a chance to hide assets or escape liability. That is why we take on the case right away.</p>
             <a href="contacts.html" class="btn btn-primary mt-8" data-consult data-magnetic aria-haspopup="dialog">Get a consultation</a>
           </div>
@@ -440,7 +448,11 @@
           </li>
           <li class="why-item pt-6" data-reveal>
             <h3 class="display text-[28px] leading-[1.15] sm:text-[32px]">We know the system from the inside</h3>
-            <p class="mt-3 max-w-[34rem] text-fg-2">Our lawyers understand in depth how the courts and law enforcement work from within.</p>
+            <p class="mt-3 max-w-[34rem] text-fg-2">Our lawyers are highly qualified and have a deep understanding of court practice and of how law enforcement and state bodies work, which allows us to build an effective strategy to protect the client’s interests.</p>
+          </li>
+          <li class="why-item pt-6" data-reveal>
+            <h3 class="display text-[28px] leading-[1.15] sm:text-[32px]">Constant contact and reporting</h3>
+            <p class="mt-3 max-w-[34rem] text-fg-2">Every client and every case is assigned a dedicated specialist lawyer who keeps the client informed about the progress of the work, the actions taken and the results. We do not stop at signing the contract: we work systematically and consistently towards the agreed goals.</p>
           </li>
           <li class="why-item pt-6" data-reveal>
             <h3 class="display text-[28px] leading-[1.15] sm:text-[32px]">We find hidden property</h3>
@@ -500,19 +512,27 @@
           <a class="link-arrow" href="publications.html">All publications<svg class="h-4 w-4" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"> <path d="M5 12h14" /> <path d="m12 5 7 7-7 7" /> </svg></a>
         </div>
         <div class="mt-10" data-reveal style="--i:1">
-          <ul class="grid gap-4 md:grid-cols-2">
+          <ul class="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
             <li data-page="maktablaw-announcement.html" id="pub-maktablaw" class="scroll-mt-28">
               <article class="tile spot relative flex h-full flex-col p-6 sm:p-8">
-                <p class="article-meta"><span class="article-tag">MaktabLaw</span><time datetime="2026-11-27">27 November 2026</time></p>
-                <h3 class="display mt-5 text-[26px] leading-[1.15] sm:text-[30px]"><a class="tile-link" href="maktablaw-announcement.html">ICFLP is building MaktabLaw: legal protection for education in Uzbekistan</a></h3>
-                <p class="mt-3 text-[15px] text-fg-2">The company’s new project brings an AI assistant on education law and ICFLP lawyers together in one system.</p>
+                <p class="article-meta"><span class="article-tag">MaktabLaw</span><time datetime="2026-11-30">30 November 2026</time></p>
+                <h3 class="display mt-5 text-[26px] leading-[1.15] sm:text-[28px]"><a class="tile-link" href="maktablaw-announcement.html">Why Uzbekistan’s education needs MaktabLaw: the project’s mission and scale</a></h3>
+                <p class="mt-3 text-[15px] text-fg-2">The project’s mission, its significance for the education system and its potential scale.</p>
+                <span class="tile-more mt-auto pt-6">Read<svg class="h-4 w-4" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"> <path d="M5 12h14" /> <path d="m12 5 7 7-7 7" /> </svg></span>
+              </article>
+            </li>
+            <li data-page="maktablaw-platform.html">
+              <article class="tile spot relative flex h-full flex-col p-6 sm:p-8">
+                <p class="article-meta"><span class="article-tag">MaktabLaw</span><time datetime="2026-11-30">30 November 2026</time></p>
+                <h3 class="display mt-5 text-[26px] leading-[1.15] sm:text-[28px]"><a class="tile-link" href="maktablaw-platform.html">How MaktabLaw works: an AI assistant and ICFLP lawyers in one system</a></h3>
+                <p class="mt-3 text-[15px] text-fg-2">The AI assistant’s features, the hybrid model with ICFLP lawyers and what the platform offers participants in the educational process.</p>
                 <span class="tile-more mt-auto pt-6">Read<svg class="h-4 w-4" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"> <path d="M5 12h14" /> <path d="m12 5 7 7-7 7" /> </svg></span>
               </article>
             </li>
             <li data-page="how-we-recover-debts.html">
               <article class="tile spot relative flex h-full flex-col p-6 sm:p-8">
                 <p class="article-meta"><span class="article-tag">Debt recovery</span><time datetime="2026-11-27">27 November 2026</time></p>
-                <h3 class="display mt-5 text-[26px] leading-[1.15] sm:text-[30px]"><a class="tile-link" href="how-we-recover-debts.html">How ICFLP recovers debts: from the first call to money in your account</a></h3>
+                <h3 class="display mt-5 text-[26px] leading-[1.15] sm:text-[28px]"><a class="tile-link" href="how-we-recover-debts.html">How ICFLP recovers debts: from the first call to money in your account</a></h3>
                 <p class="mt-3 text-[15px] text-fg-2">What we do on day one, how we trace the debtor’s assets and why our work does not end with the court decision.</p>
                 <span class="tile-more mt-auto pt-6">Read<svg class="h-4 w-4" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"> <path d="M5 12h14" /> <path d="m12 5 7 7-7 7" /> </svg></span>
               </article>
@@ -583,6 +603,13 @@
             <label class="field-label" for="f-msg">Your situation in brief <span class="font-normal text-fg-3">(optional)</span></label>
             <textarea class="field min-h-[96px] resize-y" id="f-msg" name="message" rows="3" maxlength="2000"></textarea>
           </div>
+          <div>
+            <label class="consent" for="f-consent">
+              <input class="consent-box" id="f-consent" name="consent" type="checkbox" value="1" required aria-describedby="f-consent-err">
+              <span>I have read the <a class="link-underline" href="personal-data.html" target="_blank" rel="noopener">Personal Data Processing Policy</a> and consent to the processing of my data to review my request and contact me.</span>
+            </label>
+            <p class="field-error" id="f-consent-err"></p>
+          </div>
           <!-- защита от спама: поле не видно людям, боты его заполняют -->
           <div class="hp" aria-hidden="true">
             <label for="f-company">Company</label>
@@ -592,7 +619,7 @@
         <button class="btn btn-primary mt-7 w-full" type="submit" data-submit>
           <span data-submit-label>Send request</span><svg class="" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"> <path d="M5 12h14" /> <path d="m12 5 7 7-7 7" /> </svg>
         </button>
-        <p class="mt-4 text-[13px] leading-[1.5] text-fg-3">By clicking the button, you agree to the <a class="link-underline" href="privacy.html">privacy policy</a>.</p>
+        <p class="mt-4 text-[13px] leading-[1.5] text-fg-3">How we protect the information in your request is described in the <a class="link-underline" href="privacy.html" target="_blank" rel="noopener">Privacy Policy</a>.</p>
         <div class="form-status mt-5" role="status" aria-live="polite" data-form-status hidden></div>
             </div>
           </form>
@@ -634,6 +661,7 @@
           <h2 class="foot-h">Documents</h2>
           <ul class="foot-list">
             <li><a href="privacy.html">Privacy policy</a></li>
+            <li><a href="personal-data.html">Personal Data Processing Policy</a></li>
           </ul>
         </nav>
       </div>
@@ -670,7 +698,7 @@
     <div class="border-t border-line">
       <div class="container-x flex flex-col gap-2 py-6 text-[13px] text-fg-3 sm:flex-row sm:justify-between">
         <p>© 2025-2026 INTERNATIONAL CENTER FOR LEGAL PROTECTION LLC</p>
-        <p><a class="transition-colors duration-150 hover:text-fg" href="privacy.html">Privacy policy</a></p>
+        <p class="flex flex-wrap gap-x-5 gap-y-1"><a class="transition-colors duration-150 hover:text-fg" href="privacy.html">Privacy policy</a><a class="transition-colors duration-150 hover:text-fg" href="personal-data.html">Personal Data Processing Policy</a></p>
       </div>
     </div>
   </footer>
@@ -697,6 +725,13 @@
             <label class="field-label" for="c-msg">Your situation in brief <span class="font-normal text-fg-3">(optional)</span></label>
             <textarea class="field min-h-[96px] resize-y" id="c-msg" name="message" rows="3" maxlength="2000"></textarea>
           </div>
+          <div>
+            <label class="consent" for="c-consent">
+              <input class="consent-box" id="c-consent" name="consent" type="checkbox" value="1" required aria-describedby="c-consent-err">
+              <span>I have read the <a class="link-underline" href="personal-data.html" target="_blank" rel="noopener">Personal Data Processing Policy</a> and consent to the processing of my data to review my request and contact me.</span>
+            </label>
+            <p class="field-error" id="c-consent-err"></p>
+          </div>
           <!-- защита от спама: поле не видно людям, боты его заполняют -->
           <div class="hp" aria-hidden="true">
             <label for="c-company">Company</label>
@@ -706,7 +741,7 @@
         <button class="btn btn-primary mt-7 w-full" type="submit" data-submit>
           <span data-submit-label>Send request</span><svg class="" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"> <path d="M5 12h14" /> <path d="m12 5 7 7-7 7" /> </svg>
         </button>
-        <p class="mt-4 text-[13px] leading-[1.5] text-fg-3">By clicking the button, you agree to the <a class="link-underline" href="privacy.html">privacy policy</a>.</p>
+        <p class="mt-4 text-[13px] leading-[1.5] text-fg-3">How we protect the information in your request is described in the <a class="link-underline" href="privacy.html" target="_blank" rel="noopener">Privacy Policy</a>.</p>
         <div class="form-status mt-5" role="status" aria-live="polite" data-form-status hidden></div>
       </form>
       <p class="mt-6 border-t border-line pt-5 text-[14px] text-fg-2">Or call: <a class="tabular-nums text-fg underline decoration-brass/50 underline-offset-4 transition-colors duration-150 hover:text-brass-hi" href="tel:+998873001020">+998 (87) 300-10-20</a></p>
@@ -715,7 +750,7 @@
   <script>window.ICFLP_FORM_ENDPOINT = "";</script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" defer></script>
-  <script src="../js/site.js?v=34b0b92b" defer></script>
-  <script type="module" src="../js/scales3d.js?v=34b0b92b"></script>
+  <script src="../js/site.js?v=1abea797" defer></script>
+  <script type="module" src="../js/scales3d.js?v=1abea797"></script>
 </body>
 </html>

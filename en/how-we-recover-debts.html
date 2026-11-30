@@ -31,9 +31,9 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <!-- шрифты не блокируют отрисовку: текст сразу виден системным шрифтом, затем меняется (display=swap) -->
-  <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=EB+Garamond:wght@400;500&family=Golos+Text:wght@400;500;600&display=swap" onload="this.onload=null;this.rel='stylesheet'">
-  <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=EB+Garamond:wght@400;500&family=Golos+Text:wght@400;500;600&display=swap"></noscript>
-  <link rel="stylesheet" href="../css/site.css?v=34b0b92b">
+  <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;1,400&family=Golos+Text:wght@400;500;600&display=swap" onload="this.onload=null;this.rel='stylesheet'">
+  <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;1,400&family=Golos+Text:wght@400;500;600&display=swap"></noscript>
+  <link rel="stylesheet" href="../css/site.css?v=1abea797">
   <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -94,6 +94,13 @@
   <a href="#main" class="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[60] focus:rounded-[6px] focus:bg-brass focus:px-4 focus:py-3 focus:text-ink">Skip to content</a>
   <!-- Шапка. Пункты меню: Practice areas (подменю), Company (подменю), MaktabLaw, Publications, Contacts -->
   <header class="site-header fixed inset-x-0 top-0 z-40" data-header>
+    <!-- Полоса над шапкой: режим работы и слоган компании. Сворачивается при прокрутке -->
+    <div class="topbar">
+      <div class="container-x flex h-full items-center justify-center sm:justify-between">
+        <p class="hidden items-center gap-2 sm:flex"><svg class="h-[15px] w-[15px] text-fg-3" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"> <circle cx="12" cy="12" r="10" /> <polyline points="12 6 12 12 16 14" /> </svg>Mon–Sat, 10:00–18:00</p>
+        <p class="topbar-slogan">With us, you’re in safe hands</p>
+      </div>
+    </div>
     <div class="container-x flex h-16 items-center lg:h-[72px]">
       <a href="./" class="brand flex shrink-0 items-center gap-3" aria-label="ICFLP, International Center for Legal Protection, home">
         <img src="../media/emblem.webp" alt="" width="240" height="240" class="h-10 w-10 lg:h-12 lg:w-12" fetchpriority="high">
@@ -235,12 +242,20 @@
           <a class="link-arrow" href="publications.html">All publications<svg class="h-4 w-4" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"> <path d="M5 12h14" /> <path d="m12 5 7 7-7 7" /> </svg></a>
         </div>
         <div class="mt-8">
-          <ul class="grid gap-4 md:grid-cols-2">
+          <ul class="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
             <li data-page="maktablaw-announcement.html" id="pub-maktablaw" class="scroll-mt-28">
               <article class="tile spot relative flex h-full flex-col p-6 sm:p-8">
-                <p class="article-meta"><span class="article-tag">MaktabLaw</span><time datetime="2026-11-27">27 November 2026</time></p>
-                <h3 class="display mt-5 text-[26px] leading-[1.15] sm:text-[30px]"><a class="tile-link" href="maktablaw-announcement.html">ICFLP is building MaktabLaw: legal protection for education in Uzbekistan</a></h3>
-                <p class="mt-3 text-[15px] text-fg-2">The company’s new project brings an AI assistant on education law and ICFLP lawyers together in one system.</p>
+                <p class="article-meta"><span class="article-tag">MaktabLaw</span><time datetime="2026-11-30">30 November 2026</time></p>
+                <h3 class="display mt-5 text-[26px] leading-[1.15] sm:text-[28px]"><a class="tile-link" href="maktablaw-announcement.html">Why Uzbekistan’s education needs MaktabLaw: the project’s mission and scale</a></h3>
+                <p class="mt-3 text-[15px] text-fg-2">The project’s mission, its significance for the education system and its potential scale.</p>
+                <span class="tile-more mt-auto pt-6">Read<svg class="h-4 w-4" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"> <path d="M5 12h14" /> <path d="m12 5 7 7-7 7" /> </svg></span>
+              </article>
+            </li>
+            <li data-page="maktablaw-platform.html">
+              <article class="tile spot relative flex h-full flex-col p-6 sm:p-8">
+                <p class="article-meta"><span class="article-tag">MaktabLaw</span><time datetime="2026-11-30">30 November 2026</time></p>
+                <h3 class="display mt-5 text-[26px] leading-[1.15] sm:text-[28px]"><a class="tile-link" href="maktablaw-platform.html">How MaktabLaw works: an AI assistant and ICFLP lawyers in one system</a></h3>
+                <p class="mt-3 text-[15px] text-fg-2">The AI assistant’s features, the hybrid model with ICFLP lawyers and what the platform offers participants in the educational process.</p>
                 <span class="tile-more mt-auto pt-6">Read<svg class="h-4 w-4" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"> <path d="M5 12h14" /> <path d="m12 5 7 7-7 7" /> </svg></span>
               </article>
             </li>
@@ -282,6 +297,7 @@
           <h2 class="foot-h">Documents</h2>
           <ul class="foot-list">
             <li><a href="privacy.html">Privacy policy</a></li>
+            <li><a href="personal-data.html">Personal Data Processing Policy</a></li>
           </ul>
         </nav>
       </div>
@@ -318,7 +334,7 @@
     <div class="border-t border-line">
       <div class="container-x flex flex-col gap-2 py-6 text-[13px] text-fg-3 sm:flex-row sm:justify-between">
         <p>© 2025-2026 INTERNATIONAL CENTER FOR LEGAL PROTECTION LLC</p>
-        <p><a class="transition-colors duration-150 hover:text-fg" href="privacy.html">Privacy policy</a></p>
+        <p class="flex flex-wrap gap-x-5 gap-y-1"><a class="transition-colors duration-150 hover:text-fg" href="privacy.html">Privacy policy</a><a class="transition-colors duration-150 hover:text-fg" href="personal-data.html">Personal Data Processing Policy</a></p>
       </div>
     </div>
   </footer>
@@ -345,6 +361,13 @@
             <label class="field-label" for="c-msg">Your situation in brief <span class="font-normal text-fg-3">(optional)</span></label>
             <textarea class="field min-h-[96px] resize-y" id="c-msg" name="message" rows="3" maxlength="2000"></textarea>
           </div>
+          <div>
+            <label class="consent" for="c-consent">
+              <input class="consent-box" id="c-consent" name="consent" type="checkbox" value="1" required aria-describedby="c-consent-err">
+              <span>I have read the <a class="link-underline" href="personal-data.html" target="_blank" rel="noopener">Personal Data Processing Policy</a> and consent to the processing of my data to review my request and contact me.</span>
+            </label>
+            <p class="field-error" id="c-consent-err"></p>
+          </div>
           <!-- защита от спама: поле не видно людям, боты его заполняют -->
           <div class="hp" aria-hidden="true">
             <label for="c-company">Company</label>
@@ -354,13 +377,13 @@
         <button class="btn btn-primary mt-7 w-full" type="submit" data-submit>
           <span data-submit-label>Send request</span><svg class="" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"> <path d="M5 12h14" /> <path d="m12 5 7 7-7 7" /> </svg>
         </button>
-        <p class="mt-4 text-[13px] leading-[1.5] text-fg-3">By clicking the button, you agree to the <a class="link-underline" href="privacy.html">privacy policy</a>.</p>
+        <p class="mt-4 text-[13px] leading-[1.5] text-fg-3">How we protect the information in your request is described in the <a class="link-underline" href="privacy.html" target="_blank" rel="noopener">Privacy Policy</a>.</p>
         <div class="form-status mt-5" role="status" aria-live="polite" data-form-status hidden></div>
       </form>
       <p class="mt-6 border-t border-line pt-5 text-[14px] text-fg-2">Or call: <a class="tabular-nums text-fg underline decoration-brass/50 underline-offset-4 transition-colors duration-150 hover:text-brass-hi" href="tel:+998873001020">+998 (87) 300-10-20</a></p>
     </div>
   </dialog>
   <script>window.ICFLP_FORM_ENDPOINT = "";</script>
-  <script src="../js/site.js?v=34b0b92b" defer></script>
+  <script src="../js/site.js?v=1abea797" defer></script>
 </body>
 </html>
