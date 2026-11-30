@@ -38,6 +38,7 @@
       toLight: "Включить светлую тему",
       toDark: "Включить тёмную тему",
       errName: "Укажите, как к вам обращаться",
+      errNameChars: "В имени можно использовать только буквы",
       errPhone: "Укажите номер полностью: для Узбекистана 9 цифр после +998",
       errConsent: "Отметьте согласие на обработку данных: без него мы не можем принять заявку",
       sending: "Отправляем…",
@@ -49,6 +50,7 @@
       toLight: "Yorug‘ mavzuni yoqish",
       toDark: "Qorong‘i mavzuni yoqish",
       errName: "Ismingizni kiriting",
+      errNameChars: "Ismda faqat harflardan foydalaning",
       errPhone: "Raqamni to‘liq kiriting: O‘zbekiston uchun +998 dan keyin 9 ta raqam",
       errConsent: "Ma’lumotlarga ishlov berishga rozilikni belgilang: usiz arizani qabul qila olmaymiz",
       sending: "Yuborilmoqda…",
@@ -60,6 +62,7 @@
       toLight: "Switch to light theme",
       toDark: "Switch to dark theme",
       errName: "Please tell us your name",
+      errNameChars: "Please use letters only",
       errPhone: "Please enter the full number: 9 digits after +998 for Uzbekistan",
       errConsent: "Please tick the consent to data processing: we cannot accept the request without it",
       sending: "Sending…",
@@ -354,6 +357,10 @@
     if (r.length > 7) out += "-" + r.slice(7, 9);
     return out;
   };
+  // Имя: буквы любого алфавита (кириллица, латиница, узбекская латиница), пробел, дефис и апостроф: «Анна-Мария», «O‘g‘iloy»
+  const NAME_BAD = /[^\p{L}\p{M}\s'’‘ʻʼ-]/u;
+  const NAME_BAD_ALL = /[^\p{L}\p{M}\s'’‘ʻʼ-]/gu;
+  const nameOk = (v) => !NAME_BAD.test(v) && (v.match(/\p{L}/gu) || []).length >= 2;
   const phoneOk = (v) => {
     const d = v.replace(/\D/g, "");
     return d.startsWith("998") ? d.length === 12 : d.length >= 8 && d.length <= 15;
@@ -394,13 +401,28 @@
         if (el.getAttribute("aria-invalid") === "true") setErr(el, "");
       })
     );
+    // цифры и спецсимволы в имени не печатаются: убираем их сразу, курсор остаётся на месте
+    const cleanName = () => {
+      const v = name.value;
+      if (!NAME_BAD.test(v)) return;
+      const pos = name.selectionStart ?? v.length;
+      const before = v.slice(0, pos).replace(NAME_BAD_ALL, "").length;
+      name.value = v.replace(NAME_BAD_ALL, "");
+      name.setSelectionRange(before, before);
+      setErr(name, T.errNameChars);
+    };
+    name.addEventListener("input", (e) => {
+      if (!e.isComposing) cleanName();
+    });
+    name.addEventListener("compositionend", cleanName);
     consent?.addEventListener("change", () => {
       if (consent.checked) setErr(consent, "");
     });
     form.addEventListener("submit", async (e) => {
       e.preventDefault();
       if (form.dataset.busy) return; // защита от повторной отправки
-      const okName = setErr(name, name.value.trim().length < 2 ? T.errName : "");
+      const nm = name.value.trim().replace(/\s+/g, " ");
+      const okName = setErr(name, nameOk(nm) ? "" : NAME_BAD.test(nm) ? T.errNameChars : T.errName);
       const okPhone = setErr(phone, phoneOk(phone.value) ? "" : T.errPhone);
       // согласие даётся отдельно и явно (Политика обработки персональных данных, п. 4.2)
       const okConsent = !consent || setErr(consent, consent.checked ? "" : T.errConsent);
@@ -424,7 +446,7 @@
           method: "POST",
           headers: { "Content-Type": "application/json", Accept: "application/json" },
           body: JSON.stringify({
-            name: name.value.trim(),
+            name: nm,
             phone: phone.value.replace(/[^\d+]/g, ""),
             message: message.value.trim(),
             source: form.dataset.formSource || "",
