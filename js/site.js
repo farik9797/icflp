@@ -14,16 +14,24 @@
     window.dataLayer.push({ event, lang, ...params });
   };
 
-  // Откуда пришёл посетитель: UTM-метки и referrer первого захода сессии уходят вместе с заявкой
+  // Откуда пришёл посетитель: UTM-метки, рекламный клик (gclid — Google Ads, yclid — Яндекс Директ) и referrer
+  // первого захода сессии уходят вместе с заявкой. Только на время сессии: долгую атрибуцию ведут счётчики через GTM.
+  const VISIT_KEYS = ["landing", "referrer", "utm_source", "utm_medium", "utm_campaign", "utm_term", "utm_content", "gclid", "gbraid", "wbraid", "yclid"];
   let visit = {};
   try {
-    visit = JSON.parse(sessionStorage.getItem("icflp-visit") || "null");
-    if (!visit) {
+    let v = JSON.parse(sessionStorage.getItem("icflp-visit") || "null");
+    if (!v || typeof v !== "object") {
       const q = new URLSearchParams(location.search);
-      visit = { referrer: document.referrer && new URL(document.referrer).host !== location.host ? document.referrer : "", landing: location.pathname };
-      ["utm_source", "utm_medium", "utm_campaign", "utm_term", "utm_content"].forEach((k) => q.get(k) && (visit[k] = q.get(k).slice(0, 200)));
-      sessionStorage.setItem("icflp-visit", JSON.stringify(visit));
+      let referrer = "";
+      try {
+        if (document.referrer && new URL(document.referrer).host !== location.host) referrer = document.referrer;
+      } catch (e) {} // нестандартный referrer не должен терять метки
+      v = { landing: location.pathname, referrer };
+      VISIT_KEYS.slice(2).forEach((k) => q.get(k) && (v[k] = q.get(k).slice(0, 200)));
+      sessionStorage.setItem("icflp-visit", JSON.stringify(v));
     }
+    // в заявку идут только известные строковые поля, что бы ни лежало в хранилище
+    visit = Object.fromEntries(VISIT_KEYS.filter((k) => typeof v[k] === "string" && v[k]).map((k) => [k, v[k]]));
   } catch (e) {
     visit = {};
   }
@@ -462,6 +470,7 @@
           method: "POST",
           headers: { "Content-Type": "application/json", Accept: "application/json" },
           body: JSON.stringify({
+            ...visit, // первым: поля формы ниже его не теряют
             name: nm,
             phone: phone.value.replace(/[^\d+]/g, ""),
             message: message.value.trim(),
@@ -472,7 +481,6 @@
             consent_policy: "personal-data 1.0",
             company: company ? company.value : "",
             elapsed: Math.round(performance.now() / 1000), // секунд с открытия страницы: боты отправляют сразу
-            ...visit,
           }),
           signal: ctrl.signal,
         });
