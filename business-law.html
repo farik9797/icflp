@@ -33,7 +33,7 @@
   <!-- шрифты не блокируют отрисовку: текст сразу виден системным шрифтом, затем меняется (display=swap) -->
   <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;1,400&family=Golos+Text:wght@400;500;600&display=swap" onload="this.onload=null;this.rel='stylesheet'">
   <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;1,400&family=Golos+Text:wght@400;500;600&display=swap"></noscript>
-  <link rel="stylesheet" href="css/site.css?v=e3c57678">
+  <link rel="stylesheet" href="css/site.css?v=d2b4b2c4">
   <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -70,8 +70,8 @@
   <header class="site-header fixed inset-x-0 top-0 z-40" data-header>
     <!-- Полоса над шапкой: режим работы и слоган компании. Сворачивается при прокрутке -->
     <div class="topbar">
-      <div class="container-x flex h-full items-center justify-center sm:justify-between">
-        <p class="hidden items-center gap-2 sm:flex"><svg class="h-[15px] w-[15px] text-fg-3" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"> <circle cx="12" cy="12" r="10" /> <polyline points="12 6 12 12 16 14" /> </svg>Пн–Сб, 10:00–18:00</p>
+      <div class="container-x flex h-full items-center justify-center md:justify-between">
+        <p class="hidden items-center gap-2 md:flex"><svg class="h-[15px] w-[15px] text-fg-3" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"> <circle cx="12" cy="12" r="10" /> <polyline points="12 6 12 12 16 14" /> </svg>Пн–Сб, 10:00–18:00</p>
         <p class="topbar-slogan">С нами вы как за каменной стеной</p>
       </div>
     </div>
@@ -181,8 +181,9 @@
       <div class="container-x grid gap-12 lg:grid-cols-12 lg:gap-8">
         <div class="lg:col-span-6" data-reveal>
           <h2 id="intro-title" data-split class="display text-[32px] leading-[1.1] sm:text-[42px] lg:text-[48px]">Защищаем бизнес от споров и недобросовестных партнёров</h2>
-          <p class="mt-6 text-[17px] text-fg-2">Работаем в том числе с предприятиями нефтегазового и промышленного сектора. Разрешаем коммерческие споры, сопровождаем сделки и международные контракты.</p>
-          <p class="mt-4 text-[17px] text-fg-2">Если контрагент не платит, взыскиваем долг через суд и доводим дело до исполнения.</p>
+          <p class="mt-6 text-[17px] text-fg-2">Юридическим лицам и организациям помогаем в области корпоративного права, правильной организации и ведения юридической работы. Оперативно и качественно составим все необходимые юридические документы, включая любые договоры и контракты, что избавит вас в дальнейшем от судебных тяжб, потери товаров, имущества и денежных средств.</p>
+          <p class="mt-4 text-[17px] text-fg-2">Взыщем всё до последнего сума с любого вашего должника, а также заставим возместить максимально все возможные штрафы, неустойки, пени и убытки. Избавим вас от незаконных притязаний и претензий со стороны других лиц и организаций.</p>
+          <p class="mt-4 text-[17px] text-fg-2">Работаем в том числе с предприятиями нефтегазового и промышленного сектора. Разрешаем коммерческие споры, сопровождаем сделки и международные контракты.</p>
           <a class="btn btn-primary mt-8" href="contacts.html#contact" data-consult data-magnetic aria-haspopup="dialog">Получить консультацию<svg class="" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"> <path d="M5 12h14" /> <path d="m12 5 7 7-7 7" /> </svg></a>
         </div>
         <div class="lg:col-span-5 lg:col-start-8" data-reveal style="--i:1">
@@ -210,7 +211,7 @@
     <section class="border-t border-line py-20 lg:py-28" aria-labelledby="biz-title">
       <div class="container-x">
         <h2 id="biz-title" data-split class="display max-w-[24ch] text-[32px] leading-[1.1] sm:text-[42px] lg:text-[48px]">Как мы работаем с бизнесом</h2>
-        <div class="mt-10 grid gap-4 md:grid-cols-3">
+        <div class="mt-10 grid gap-4 md:grid-cols-2">
           <div class="tile spot flex flex-col p-6 sm:p-8" data-reveal style="--i:0">
             <h3 class="display text-[26px] leading-[1.15] sm:text-[30px]">Юридический аудит</h3>
             <p class="mt-4 text-[16px] text-fg-2">Проводим комплексный юридический аудит деятельности предприятий и организаций, выявляем существующие правовые риски, анализируем документацию и предоставляем рекомендации по устранению выявленных недостатков.</p>
@@ -222,6 +223,10 @@
           <div class="tile spot flex flex-col p-6 sm:p-8" data-reveal style="--i:2">
             <h3 class="display text-[26px] leading-[1.15] sm:text-[30px]">Постоянное сопровождение</h3>
             <p class="mt-4 text-[16px] text-fg-2">Предоставляем предприятиям возможность постоянного юридического сопровождения с закреплением профильного специалиста, обеспечивающего оперативное консультирование, договорную работу, подготовку документов и решение текущих правовых вопросов бизнеса.</p>
+          </div>
+          <div class="tile spot flex flex-col p-6 sm:p-8" data-reveal style="--i:3">
+            <h3 class="display text-[26px] leading-[1.15] sm:text-[30px]">Берём на себя</h3>
+            <p class="mt-4 text-[16px] text-fg-2">Составление юридических документов любой сложности, переговоры с оппонентами и представительство во всех государственных исполнительных, распорядительных и контрольных органах. Высококвалифицированные адвокаты-профессионалы, сотрудничающие с нами, всегда защитят вас и ваши интересы в любых судебных органах всех уровней.</p>
           </div>
         </div>
       </div>
@@ -384,6 +389,6 @@
     </div>
   </dialog>
   <script>window.ICFLP_FORM_ENDPOINT = "";</script>
-  <script src="js/site.js?v=e3c57678" defer></script>
+  <script src="js/site.js?v=d2b4b2c4" defer></script>
 </body>
 </html>
