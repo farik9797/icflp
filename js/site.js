@@ -14,6 +14,20 @@
     window.dataLayer.push({ event, lang, ...params });
   };
 
+  // Откуда пришёл посетитель: UTM-метки и referrer первого захода сессии уходят вместе с заявкой
+  let visit = {};
+  try {
+    visit = JSON.parse(sessionStorage.getItem("icflp-visit") || "null");
+    if (!visit) {
+      const q = new URLSearchParams(location.search);
+      visit = { referrer: document.referrer && new URL(document.referrer).host !== location.host ? document.referrer : "", landing: location.pathname };
+      ["utm_source", "utm_medium", "utm_campaign", "utm_term", "utm_content"].forEach((k) => q.get(k) && (visit[k] = q.get(k).slice(0, 200)));
+      sessionStorage.setItem("icflp-visit", JSON.stringify(visit));
+    }
+  } catch (e) {
+    visit = {};
+  }
+
   // Прелоадер: только первый заход за сессию, не дольше 0,6 с от начала загрузки страницы
   if (root.classList.contains("pl-on")) {
     let finished = false;
@@ -456,6 +470,9 @@
             lang,
             consent: true,
             consent_policy: "personal-data 1.0",
+            company: company ? company.value : "",
+            elapsed: Math.round(performance.now() / 1000), // секунд с открытия страницы: боты отправляют сразу
+            ...visit,
           }),
           signal: ctrl.signal,
         });
